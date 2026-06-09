@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">📊 Management System</h1>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html" class="nav-link">Dashboard</a></li>
+                        <li><a href="dashboards.html" class="nav-link active">Analytics</a></li>
+                        <li><a href="#" class="nav-link">Settings</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section class="analytics-header">
+                <h2>Analytics & Reports</h2>
+                <div class="filter-controls">
+                    <select id="dateRange" onchange="updateCharts()">
+                        <option value="7days">Last 7 Days</option>
+                        <option value="30days" selected>Last 30 Days</option>
+                        <option value="90days">Last 90 Days</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h3>Revenue Trend</h3>
+                    <div class="chart">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    <div class="chart-bar">
+                        <div class="bar" style="height: 85%;"></div>
+                        <div class="bar" style="height: 72%;"></div>
+                        <div class="bar" style="height: 90%;"></div>
+                        <div class="bar" style="height: 78%;"></div>
+                        <div class="bar" style="height: 95%;"></div>
+                        <div class="bar" style="height: 88%;"></div>
+                        <div class="bar" style="height: 92%;"></div>
+                    </div>
+                    <p class="chart-label">Weekly Revenue Growth</p>
+                </div>
+
+                <div class="chart-container">
+                    <h3>User Activity</h3>
+                    <div class="chart">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-type">Logins</span>
+                            <span class="activity-count">1,245</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-type">Actions</span>
+                            <span class="activity-count">3,890</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-type">Reports</span>
+                            <span class="activity-count">567</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Metrics Grid -->
+            <section class="metrics-section">
+                <div class="metric-card">
+                    <h4>Conversion Rate</h4>
+                    <p class="metric-value">3.2%</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 32%;"></div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h4>Customer Retention</h4>
+                    <p class="metric-value">87.5%</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 87.5%;"></div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h4>System Uptime</h4>
+                    <p class="metric-value">99.8%</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 99.8%;"></div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <h4>Response Time</h4>
+                    <p class="metric-value">245ms</p>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 55%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Analytics Table -->
+            <section class="analytics-table-section">
+                <h3>Detailed Performance Metrics</h3>
+                <table class="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Current</th>
+                            <th>Previous</th>
+                            <th>Change</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Page Views</td>
+                            <td>45,320</td>
+                            <td>42,150</td>
+                            <td>+7.5%</td>
+                            <td><span class="status-badge positive">📈 Up</span></td>
+                        </tr>
+                        <tr>
+                            <td>Bounce Rate</td>
+                            <td>32.1%</td>
+                            <td>35.8%</td>
+                            <td>-3.7%</td>
+                            <td><span class="status-badge positive">📉 Down</span></td>
+                        </tr>
+                        <tr>
+                            <td>Avg Session Duration</td>
+                            <td>4m 32s</td>
+                            <td>4m 15s</td>
+                            <td>+4.0%</td>
+                            <td><span class="status-badge positive">📈 Up</span></td>
+                        </tr>
+                        <tr>
+                            <td>Transaction Value</td>
+                            <td>$82.50</td>
+                            <td>$75.30</td>
+                            <td>+9.5%</td>
+                            <td><span class="status-badge positive">📈 Up</span></td>
+                        </tr>
+                        <tr>
+                            <td>Customer Complaints</td>
+                            <td>12</td>
+                            <td>18</td>
+                            <td>-33.3%</td>
+                            <td><span class="status-badge positive">📉 Down</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Management System. All rights reserved.</p>
+            <p>Data refreshed: <span id="refreshTime">Just now</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

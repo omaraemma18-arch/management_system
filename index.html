@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management System - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">📊 Management System</h1>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="index.html" class="nav-link active">Dashboard</a></li>
+                        <li><a href="dashboards.html" class="nav-link">Analytics</a></li>
+                        <li><a href="#" class="nav-link">Settings</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section class="welcome-section">
+                <h2>Welcome to Your Management System</h2>
+                <p>Streamline operations and visualize your data with our intuitive dashboards.</p>
+            </section>
+
+            <!-- Stats Cards -->
+            <section class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <h3>Total Revenue</h3>
+                    <p class="stat-value">$125,450</p>
+                    <span class="stat-change positive">+12.5%</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <h3>Active Users</h3>
+                    <p class="stat-value">2,845</p>
+                    <span class="stat-change positive">+8.2%</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <h3>Completed Tasks</h3>
+                    <p class="stat-value">1,203</p>
+                    <span class="stat-change positive">+5.1%</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <h3>Pending Issues</h3>
+                    <p class="stat-value">47</p>
+                    <span class="stat-change negative">-2.3%</span>
+                </div>
+            </section>
+
+            <!-- Quick Actions -->
+            <section class="actions-section">
+                <h3>Quick Actions</h3>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="addItem()">➕ Add New Item</button>
+                    <button class="action-btn" onclick="exportData()">📥 Export Data</button>
+                    <button class="action-btn" onclick="generateReport()">📄 Generate Report</button>
+                    <button class="action-btn" onclick="syncData()">🔄 Sync Data</button>
+                </div>
+            </section>
+
+            <!-- Items Table -->
+            <section class="items-section">
+                <h3>Recent Items</h3>
+                <div class="table-responsive">
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Priority</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsTable">
+                            <tr>
+                                <td>#001</td>
+                                <td>Q2 Budget Review</td>
+                                <td><span class="status completed">Completed</span></td>
+                                <td><span class="priority high">High</span></td>
+                                <td>2026-06-08</td>
+                                <td><button class="edit-btn">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>#002</td>
+                                <td>Marketing Campaign Launch</td>
+                                <td><span class="status in-progress">In Progress</span></td>
+                                <td><span class="priority high">High</span></td>
+                                <td>2026-06-07</td>
+                                <td><button class="edit-btn">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>#003</td>
+                                <td>System Maintenance</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td><span class="priority medium">Medium</span></td>
+                                <td>2026-06-09</td>
+                                <td><button class="edit-btn">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>#004</td>
+                                <td>Team Meeting Preparation</td>
+                                <td><span class="status pending">Pending</span></td>
+                                <td><span class="priority low">Low</span></td>
+                                <td>2026-06-10</td>
+                                <td><button class="edit-btn">Edit</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Management System. All rights reserved.</p>
+            <p>Last Updated: <span id="lastUpdate">June 9, 2026</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
