@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Registration - Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Sidebar Navigation Styles */
+        .sidebar-layout {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: row;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+        }
+
+        .sidebar-logo {
+            padding: 1.5rem 2rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-menu li {
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s ease, padding-left 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left-color: white;
+            padding-left: 2.5rem;
+        }
+
+        .main-wrapper {
+            margin-left: 250px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 2rem;
+            background-color: #f3f4f6;
+        }
+
+        /* Form Styles */
+        .registration-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 700px;
+        }
+
+        .registration-form h2 {
+            color: #2563eb;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .reset-btn {
+            background: #6b7280;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: #4b5563;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .success-message {
+            display: none;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #10b981;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-wrapper {
+                margin-left: 200px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar-menu a {
+                padding: 0.8rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                position: absolute;
+                width: 200px;
+            }
+
+            .main-wrapper {
+                margin-left: 0;
+            }
+
+            .content-area {
+                padding: 1rem;
+            }
+
+            .registration-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">🏢 Management</div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html">📊 Dashboard</a></li>
+                <li><a href="customer-registration.html">👤 Customer Reg</a></li>
+                <li><a href="technician-registration.html" class="active">🔧 Technician Reg</a></li>
+                <li><a href="customer-display.html">👥 View Customers</a></li>
+                <li><a href="dashboards.html">📈 Analytics</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-wrapper">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <h1 class="logo">📊 Management System</h1>
+                    <nav class="nav">
+                        <ul>
+                            <li><a href="index.html" class="nav-link">Dashboard</a></li>
+                            <li><a href="#" class="nav-link">Settings</a></li>
+                            <li><a href="#" class="nav-link">Logout</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div class="registration-form">
+                    <h2>Technician Registration</h2>
+                    <p style="color: #6b7280; margin-bottom: 1.5rem;">Register a new technician to your team</p>
+                    
+                    <div class="success-message" id="successMessage">
+                        ✓ Technician registered successfully!
+                    </div>
+
+                    <form id="technicianForm">
+                        <!-- Personal Information -->
+                        <fieldset style="border: none; padding: 0; margin-bottom: 2rem;">
+                            <legend style="color: #2563eb; font-weight: 600; margin-bottom: 1rem;">Personal Information</legend>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="employeeId">Employee ID *</label>
+                                    <input type="text" id="employeeId" name="employeeId" placeholder="EMP-XXXX" required>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Professional Information -->
+                        <fieldset style="border: none; padding: 0; margin-bottom: 2rem;">
+                            <legend style="color: #2563eb; font-weight: 600; margin-bottom: 1rem;">Professional Information</legend>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="department">Department *</label>
+                                    <select id="department" name="department" required>
+                                        <option value="">-- Select Department --</option>
+                                        <option value="electrical">Electrical</option>
+                                        <option value="plumbing">Plumbing</option>
+                                        <option value="hvac">HVAC</option>
+                                        <option value="general">General Maintenance</option>
+                                        <option value="carpentry">Carpentry</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="experience">Years of Experience *</label>
+                                    <input type="number" id="experience" name="experience" min="0" max="60" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="qualification">Certification/Qualification *</label>
+                                <select id="qualification" name="qualification" required>
+                                    <option value="">-- Select Qualification --</option>
+                                    <option value="certified">Certified Professional</option>
+                                    <option value="licensed">Licensed Technician</option>
+                                    <option value="apprentice">Apprentice</option>
+                                    <option value="journeyman">Journeyman</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="licenseno">License Number</label>
+                                <input type="text" id="licenseno" name="licenseno" placeholder="Optional">
+                            </div>
+                        </fieldset>
+
+                        <!-- Skills & Specializations -->
+                        <fieldset style="border: none; padding: 0; margin-bottom: 2rem;">
+                            <legend style="color: #2563eb; font-weight: 600; margin-bottom: 1rem;">Skills & Specializations</legend>
+                            
+                            <label style="font-weight: 600; color: #1f2937; margin-bottom: 1rem; display: block;">Select applicable skills (check all that apply):</label>
+                            
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="skill1" name="skills" value="installation">
+                                    <label for="skill1" style="margin: 0; font-weight: 400;">Installation & Setup</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="skill2" name="skills" value="repair">
+                                    <label for="skill2" style="margin: 0; font-weight: 400;">Repair & Troubleshooting</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="skill3" name="skills" value="maintenance">
+                                    <label for="skill3" style="margin: 0; font-weight: 400;">Preventive Maintenance</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="skill4" name="skills" value="emergency">
+                                    <label for="skill4" style="margin: 0; font-weight: 400;">Emergency Response</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="skill5" name="skills" value="training">
+                                    <label for="skill5" style="margin: 0; font-weight: 400;">Customer Training</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="skill6" name="skills" value="supervision">
+                                    <label for="skill6" style="margin: 0; font-weight: 400;">Team Supervision</label>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- Employment Details -->
+                        <fieldset style="border: none; padding: 0; margin-bottom: 2rem;">
+                            <legend style="color: #2563eb; font-weight: 600; margin-bottom: 1rem;">Employment Details</legend>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="startDate">Start Date *</label>
+                                    <input type="date" id="startDate" name="startDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="empStatus">Employment Status *</label>
+                                    <select id="empStatus" name="empStatus" required>
+                                        <option value="">-- Select Status --</option>
+                                        <option value="fulltime">Full-Time</option>
+                                        <option value="parttime">Part-Time</option>
+                                        <option value="contract">Contract</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">Additional Notes</label>
+                                <textarea id="notes" name="notes" rows="4" placeholder="Enter any additional information..."></textarea>
+                            </div>
+                        </fieldset>
+
+                        <!-- Form Actions -->
+                        <div class="button-group">
+                            <button type="submit" class="submit-btn">✓ Register Technician</button>
+                            <button type="reset" class="reset-btn">🔄 Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>&copy; 2026 Management System. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('technicianForm');
+            const successMessage = document.getElementById('successMessage');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                if (form.checkValidity() === false) {
+                    alert('Please fill in all required fields correctly');
+                    return;
+                }
+
+                // Get form data
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData);
+                
+                // Get checked skills
+                const skills = Array.from(document.querySelectorAll('input[name="skills"]:checked'))
+                    .map(checkbox => checkbox.value);
+                data.skills = skills.length > 0 ? skills : 'None selected';
+
+                // Display success message
+                successMessage.style.display = 'block';
+                
+                // Log data (in production, this would be sent to a server)
+                console.log('Technician Registered:', data);
+
+                // Reset form
+                form.reset();
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
